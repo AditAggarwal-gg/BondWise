@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  createdAt DateTime @default(now())
+}
+
+model Bond {
+  id          Int    @id @default(autoincrement())
+  isin        String @unique
+  name        String
+  couponRate  Float
+  maturityDate DateTime
+  createdAt   DateTime @default(now())
+}
