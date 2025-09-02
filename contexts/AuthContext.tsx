@@ -37,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = () => {
     setUser(null);
+    localStorage.removeItem("bondwise_user");
     window.location.href = "/auth"; // Redirect to login page
   };
 
